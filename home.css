@@ -91,3 +91,21 @@
   #v-home .hm-ecg.go path{animation:none}
   #v-home .hm-fact-t,#v-home .hm-btn svg,#v-home .hm-bar i,#v-home .hm-q,#v-home .hm-s,#v-home .hm-a{transition:none}
 }
+
+
+/* ===== Brand refinement: consistent university visual language ===== */
+#v-home .hm{gap:20px}
+#v-home .hm-h{letter-spacing:-.25px}
+#v-home .hm-hero{padding-top:30px}
+#v-home .hm-cap{border-radius:20px;background:linear-gradient(145deg,#5B2BD8,#21104F);color:#fff;border-color:rgba(167,139,250,.42);box-shadow:0 8px 22px rgba(69,38,158,.22)}
+#v-home .hm-hero h1{letter-spacing:-1px;text-shadow:none}
+#v-home .hm-greet{color:var(--g)}
+#v-home .hm-fact{border-radius:22px;box-shadow:0 8px 24px rgba(5,4,25,.16)}
+#v-home .hm-q,#v-home .hm-s{border-radius:18px;box-shadow:none}
+#v-home .hm-q{background:linear-gradient(145deg,color-mix(in srgb,var(--p) 9%,var(--card)),var(--card))}
+#v-home .hm-q-ic{background:color-mix(in srgb,var(--p) 20%,transparent);color:var(--p2)}
+#v-home .hm-s-img{border-radius:15px}
+#v-home .hm-toggle{border-color:var(--line)}
+@media(hover:hover){
+ #v-home .hm-q:hover,#v-home .hm-s:hover{border-color:var(--p2);box-shadow:0 8px 20px rgba(69,38,158,.14)}
+}

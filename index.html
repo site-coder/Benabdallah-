@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0D061A">
+<meta name="theme-color" content="#090B24">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="EPS Chlef Hub">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="منصتي الجامعية">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">\n<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Mohamed Benabdallah | منصة تعليمية</title>
+<title>منصتي الجامعية | Mohamed Benabdallah</title>
 <link rel="preconnect" href="https://accounts.google.com">
 <link rel="dns-prefetch" href="https://wild-wind-8577.mbenabdallah663.workers.dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -500,6 +500,79 @@ html[data-pwa="browser"] #installGate{position:fixed;inset:0;z-index:2147483000;
 .ig-done{display:none;font-size:14.5px;font-weight:600;line-height:1.8;color:var(--text)}
 .ig-card.installed .ig-msg,.ig-card.installed .ig-btn,.ig-card.installed .ig-help{display:none}
 .ig-card.installed .ig-done{display:block}
+
+/* ===== BRAND SYSTEM — الجامعة الشاملة | navy / violet / orange ===== */
+:root{
+  color-scheme:dark;
+  --bg:#090B24;
+  --card:rgba(28,20,67,.92);
+  --line:rgba(145,111,239,.27);
+  --text:#F8F7FF;
+  --muted:#B9B5D5;
+  --p:#5426D6;
+  --p2:#A78BFA;
+  --g:#FF870B;
+  --glow:0 8px 28px rgba(7,6,30,.28);
+  --wave:.20;
+  --r:20px;
+  --face:rgba(20,15,53,.97);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F5F3FC;
+  --card:rgba(255,255,255,.96);
+  --line:rgba(91,63,174,.16);
+  --text:#17132F;
+  --muted:#68627E;
+  --p:#5426D6;
+  --p2:#7653D6;
+  --g:#E8790B;
+  --glow:0 8px 24px rgba(42,28,91,.08);
+  --wave:.08;
+  --face:rgba(255,255,255,.98);
+}
+body{background-image:radial-gradient(ellipse at 50% -12%,rgba(79,43,171,.22),transparent 54%);background-attachment:fixed}
+header{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom-color:var(--line);box-shadow:0 8px 26px rgba(3,4,20,.12)}
+.bar{min-height:76px}
+.bar .name{position:relative;padding-inline-start:48px;text-shadow:none;letter-spacing:.2px}
+.bar .name::before{content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:12px;background:url("icon-192.png") center/cover no-repeat;box-shadow:0 3px 12px rgba(79,43,171,.25)}
+.bar .aff{color:var(--muted);border-inline-start-color:var(--line)}
+:root[data-theme="dark"] .bar .aff{color:#D2C9F5}
+.bell{background:var(--card);border-color:var(--line);color:var(--g);box-shadow:none}
+.badge{background:#F04452}
+.hero{padding-top:44px}
+h1,.ptitle{text-shadow:none}
+.card,.lec,.panel,.gate-card,.om-choice{box-shadow:var(--glow)}
+.card,.lec,.panel{border-color:var(--line)}
+.card:hover,.lec:hover{border-color:var(--p2);box-shadow:0 10px 28px rgba(60,35,145,.20)}
+.tabs button[aria-selected="true"]{background:color-mix(in srgb,var(--p) 16%,var(--card));border-color:var(--p2);color:var(--p2);box-shadow:none}
+.bnav{background:color-mix(in srgb,var(--face) 94%,transparent);border:1px solid var(--line);box-shadow:0 12px 36px rgba(3,4,20,.28)}
+.bnav button[aria-current="page"]{color:#fff;background:linear-gradient(135deg,#642EE0,#4320A8);box-shadow:0 5px 16px rgba(84,38,214,.28)}
+.bnav button[aria-current="page"] svg{filter:drop-shadow(0 1px 3px rgba(255,255,255,.25))}
+.gate-card{background:linear-gradient(160deg,rgba(35,25,82,.98),rgba(17,14,48,.98));border-color:rgba(167,139,250,.32);box-shadow:0 20px 60px rgba(4,3,24,.42)}
+:root[data-theme="light"] .gate-card{background:#fff}
+.gate-logo{border:1px solid rgba(167,139,250,.45);background:linear-gradient(145deg,#5326D6,#171044);box-shadow:0 8px 24px rgba(84,38,214,.25);border-radius:20px;overflow:hidden;padding:0}
+.gate-logo img{display:block;width:100%;height:100%;object-fit:cover}
+.gate-sub{color:var(--muted)}
+.gate-go{background:linear-gradient(110deg,#642FE0,#4520B4);border-color:transparent;color:#fff}
+:root[data-theme="light"] .gate-go{color:#fff}
+.hm-cap{background:linear-gradient(145deg,#5426D6,#24105C)!important;color:#fff!important;border-color:rgba(167,139,250,.4)!important;box-shadow:0 8px 22px rgba(84,38,214,.2)!important}
+.hm-fact{background:linear-gradient(145deg,color-mix(in srgb,var(--p) 18%,var(--card)),var(--card))!important}
+.hm-fact::before{background:linear-gradient(90deg,var(--g),var(--p2),transparent)!important}
+.hm-q,.hm-s{box-shadow:none}
+.hm-q:hover,.hm-s:hover{border-color:var(--p2)}
+button,.card,.lec,.hm-q,.hm-s{ -webkit-tap-highlight-color:transparent }
+@media(max-width:600px){
+  .bar{min-height:68px;gap:6px}
+  .bar .name{padding-inline-start:38px;font-size:clamp(12px,3.7vw,17px)}
+  .bar .name::before{width:32px;height:32px;border-radius:10px}
+  .bar .aff{font-size:clamp(8px,2.25vw,10px);padding-inline-start:7px}
+  .hero{padding-top:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 <link rel="stylesheet" href="tools.css">
 <link rel="stylesheet" href="budget.css">
@@ -523,9 +596,9 @@ html[data-pwa="browser"] #installGate{position:fixed;inset:0;z-index:2147483000;
 <body>
 <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="gateT">
   <div class="gate-card">
-    <div class="gate-logo" aria-hidden="true">🎓</div>
+    <div class="gate-logo" aria-hidden="true"><img src="icon-192.png" alt=""></div>
     <h1 id="gateT">مرحباً بك في المنصة</h1>
-    <div class="gate-sub">ملحقة المدرسة العليا للأساتذة بالشلف · التربية البدنية والرياضية</div>
+    <div class="gate-sub">منصة جامعية شاملة لجميع التخصصات</div>
     <p class="gate-lead">اختر الطريقة الأنسب لك للدخول إلى المحاضرات والملخصات ومتابعة تقدّمك وملاحظاتك.</p>
     <div class="gate-gbtn" id="authGBtn"></div>
     <div class="gate-msg" id="authMsg" role="status" aria-live="polite">جارٍ التحميل…</div>
@@ -551,7 +624,7 @@ html[data-pwa="browser"] #installGate{position:fixed;inset:0;z-index:2147483000;
   <div class="side">
     <button class="bell" id="bell" type="button" aria-label="الإشعارات: قائمة المحاضرات" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="badge">0</span></button>
   </div>
-  <div class="aff"><span>ملحقة المدرسة العليا للأساتذة بالشلف</span><span>التربية البدنية والرياضية</span></div>
+  <div class="aff"><span>منصة تعليمية جامعية</span><span>ملحقة المدرسة العليا للأساتذة بالشلف</span></div>
   <div class="name" aria-label="Mohamed Benabdallah"><span id="fn">Mohamed</span><span id="ln">Benabdallah</span></div>
 </div></header>
 
