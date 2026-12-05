@@ -1,93 +1,148 @@
 /* ==========================================================================
    الصفحة الرئيسية (home.css) — كل الأسماء بالبادئة hm- ومحصورة داخل #v-home
-   تستعمل متغيرات الموقع الحالية: --bg --card --line --text --muted --p --p2 --g --r
+   نظام التصميم الموحّد: --bg --card --card-2 --line --line-2 --text --muted
+   --p (بنفسجي أساسي) --p2/--ac (بنفسجي فاتح للنصوص والأيقونات)
+   --g (برتقالي للإبراز المحدود) --r --r-lg --sh-1 --sh-2
    ========================================================================== */
-#v-home{--hm-ok:#34D399;--hm-gap:22px}
+#v-home{--hm-ok:#34D399;--hm-gap:16px}
 :root[data-theme="light"] #v-home{--hm-ok:#059669}
 #v-home.page-empty{min-height:0}
-#v-home .hm{display:grid;gap:var(--hm-gap);padding:8px 0 32px;max-width:760px;margin-inline:auto}
+#v-home .hm{display:grid;gap:var(--hm-gap);padding:12px 0 32px;max-width:760px;margin-inline:auto}
 #v-home .hm button{cursor:pointer;font-family:inherit}
 
 /* ---------- عناوين الأقسام ---------- */
-#v-home .hm-h{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;line-height:1.6;margin:0}
-#v-home .hm-h svg{flex:none;width:22px;height:22px;color:var(--g)}
+#v-home .hm-h{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;line-height:1.6;margin:0;color:var(--text)}
+#v-home .hm-h svg{flex:none;width:20px;height:20px;color:var(--p2)}
 #v-home .hm-sec-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 
-/* ---------- الترحيب ---------- */
-#v-home .hm-hero{position:relative;text-align:center;padding:26px 8px 6px}
-#v-home .hm-cap{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;color:var(--g);background:color-mix(in srgb,var(--p) 18%,transparent);border:1px solid var(--line);box-shadow:var(--glow)}
-#v-home .hm-cap svg{width:34px;height:34px}
-#v-home .hm-hero h1{font-size:clamp(34px,9vw,56px);margin:14px 0 0;line-height:1.3}
-#v-home .hm-greet{color:var(--g);font-weight:600;font-size:15px;margin-top:6px}
-#v-home .hm-lead{color:var(--muted);font-weight:300;font-size:clamp(15px,3.8vw,18px);max-width:30em;margin:8px auto 0}
-#v-home .hm-ecg{display:block;width:min(340px,86%);height:auto;margin:18px auto 0;overflow:visible}
-#v-home .hm-ecg path{fill:none;stroke:url(#hmEcgG);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
-#v-home .hm-ecg.go path{animation:hmEcg 2.2s cubic-bezier(.4,.1,.2,1) both}
-@keyframes hmEcg{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* ---------- البطاقات ---------- */
+#v-home .hm-card{padding:18px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);box-shadow:var(--sh-1)}
+#v-home .hm-card>.hm-h{margin-bottom:12px}
+#v-home .hm-sec-top .hm-h{margin-bottom:0}
 
-/* ---------- هل تعلم؟ ---------- */
-#v-home .hm-fact{position:relative;overflow:hidden;padding:20px 20px 16px;border-radius:calc(var(--r) + 6px);border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--p) 24%,var(--card)) 0%,var(--card) 62%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#v-home .hm-fact::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,var(--g),var(--p2),transparent)}
-#v-home .hm-fact::after{content:"؟";position:absolute;inset-inline-end:-6px;bottom:-34px;font-size:170px;font-weight:800;line-height:1;color:var(--p2);opacity:.1;pointer-events:none}
-#v-home .hm-fact-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#v-home .hm-chip{font-size:12.5px;font-weight:600;color:var(--g);border:1px solid color-mix(in srgb,var(--g) 45%,transparent);border-radius:99px;padding:2px 12px;background:color-mix(in srgb,var(--g) 10%,transparent)}
-#v-home .hm-fact-t{position:relative;z-index:1;font-size:clamp(16.5px,4.2vw,19px);font-weight:400;line-height:2;margin:12px 0 14px;max-width:34em;transition:opacity .18s}
-#v-home .hm-fact-t.out{opacity:0}
-#v-home .hm-fact-foot{position:relative;z-index:1;display:flex;justify-content:flex-start}
-#v-home .hm-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--p2);font-size:14.5px;font-weight:600;transition:border-color .2s,box-shadow .2s,transform .2s}
-#v-home .hm-btn svg{width:18px;height:18px;transition:transform .5s}
-#v-home .hm-btn.spin svg{transform:rotate(360deg)}
-#v-home .hm-btn:active{transform:scale(.97)}
-@media(hover:hover){#v-home .hm-btn:hover{border-color:var(--g);box-shadow:0 0 20px rgba(245,158,11,.25)}}
+/* ---------- الترحيب والتاريخ ---------- */
+#v-home .hm-hero{text-align:start;padding:10px 2px 0}
+#v-home .hm-hero h1{font-size:clamp(26px,7vw,38px);font-weight:800;line-height:1.4;margin:0;color:var(--text)}
+#v-home .hm-sub{display:flex;align-items:center;gap:8px;margin:6px 0 0;color:var(--muted);font-weight:400;font-size:clamp(14.5px,3.8vw,16.5px);line-height:1.8}
+#v-home .hm-wave{display:inline-block;flex:none;font-size:1.15em}
+#v-home .hm-date{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:400;padding:0 2px}
+#v-home .hm-date svg{flex:none;width:18px;height:18px;color:var(--p2)}
+#v-home .hm-date b{color:var(--text);font-weight:600}
+
+/* ---------- هدف اليوم ---------- */
+#v-home .hm-goal-n{font-size:clamp(24px,6.4vw,30px);font-weight:800;line-height:1.4;color:var(--text);margin-bottom:10px}
+#v-home .hm-goal-m{margin-top:10px;color:var(--muted);font-weight:400;font-size:13.5px;line-height:1.8}
+#v-home .hm-bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--p) 18%,var(--card-2));overflow:hidden;margin-top:6px}
+#v-home .hm-bar-lg{height:10px;margin-top:0}
+#v-home .hm-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--p2);transition:width .6s}
+
+/* ---------- الدائرة + الإحصاءات الجانبية ---------- */
+#v-home .hm-ringrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#v-home .hm-ring{position:relative;display:grid;place-items:center;aspect-ratio:1;min-height:0;padding:14px}
+#v-home .hm-ring svg{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);transform:rotate(-90deg)}
+#v-home .hm-ring-bg{fill:none;stroke:color-mix(in srgb,var(--p) 20%,var(--card-2));stroke-width:9}
+#v-home .hm-ring-fg{fill:none;stroke:var(--p2);stroke-width:9;stroke-linecap:butt;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .8s ease}
+#v-home .hm-ring-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;max-width:70%}
+#v-home .hm-ring-c b{font-size:clamp(26px,8vw,34px);font-weight:800;line-height:1.2;color:var(--text);font-variant-numeric:tabular-nums}
+#v-home .hm-ring-c b small{font-size:.5em;font-weight:600;color:var(--muted);margin-inline-start:2px}
+#v-home .hm-ring-c span{font-size:12px;font-weight:400;line-height:1.5;color:var(--muted)}
+#v-home .hm-side{display:grid;grid-template-rows:1fr 1fr;gap:12px}
+#v-home .hm-mini{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:14px 16px}
+#v-home .hm-mini svg{width:20px;height:20px;color:var(--p2);margin-bottom:4px}
+#v-home .hm-mini b{font-size:22px;font-weight:800;line-height:1.3;color:var(--text);font-variant-numeric:tabular-nums}
+#v-home .hm-mini span{font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.5}
+
+/* ---------- الاقتباس ---------- */
+#v-home .hm-quote{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);border-inline-start:3px solid var(--p2);background:var(--card-2)}
+#v-home .hm-quote-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--p) 22%,var(--card));font-size:20px}
+:root[data-theme="light"] #v-home .hm-quote-ic{background:color-mix(in srgb,var(--p) 10%,#fff)}
+#v-home .hm-quote p{margin:0;color:var(--text);font-weight:400;font-size:clamp(14.5px,3.8vw,16px);line-height:2}
+
+/* ---------- مهام اليوم ---------- */
+#v-home .hm-tasks{display:grid;gap:8px}
+#v-home .hm-task{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 14px;text-align:start;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--text);font-size:15px;font-weight:400;line-height:1.7;transition:border-color .2s}
+#v-home .hm-chk{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2)}
+@media(hover:hover){#v-home .hm-task:hover{border-color:var(--p2)}}
+#v-home .hm-task:active{background:color-mix(in srgb,var(--p) 14%,var(--card-2))}
+
+/* ---------- إحصاءات سريعة ---------- */
+#v-home .hm-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#v-home .hm-stat{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card-2)}
+#v-home .hm-stat svg{width:20px;height:20px;color:var(--p2);margin-bottom:4px}
+#v-home .hm-stat b{font-size:22px;font-weight:800;line-height:1.3;color:var(--text);font-variant-numeric:tabular-nums}
+#v-home .hm-stat span{font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.5}
+#v-home .hm-stat.hm-ok svg{color:var(--hm-ok)}
+#v-home .hm-stat.hm-gold svg{color:var(--p2)}
+#v-home .hm-stat.hm-fire svg{color:var(--g)}
+@media(min-width:700px){#v-home .hm-stats{grid-template-columns:repeat(4,1fr)}}
 
 /* ---------- الوصول السريع ---------- */
-#v-home .hm-quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#v-home .hm-q{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;min-height:128px;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s,border-color .2s,box-shadow .2s}
-#v-home .hm-q-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:var(--p2);background:color-mix(in srgb,var(--p) 16%,transparent)}
-#v-home .hm-q-ic svg{width:24px;height:24px}
-#v-home .hm-q b{font-size:16px;font-weight:700;line-height:1.5}
-#v-home .hm-q small{font-size:13px;font-weight:300;line-height:1.6;color:var(--muted)}
+#v-home .hm-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#v-home .hm-q{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;min-height:120px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--text);transition:border-color .2s,transform .2s}
+#v-home .hm-q-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--p2);background:color-mix(in srgb,var(--p) 22%,var(--card))}
+:root[data-theme="light"] #v-home .hm-q-ic{background:color-mix(in srgb,var(--p) 10%,#fff)}
+#v-home .hm-q-ic svg{width:22px;height:22px}
+#v-home .hm-q b{font-size:15.5px;font-weight:700;line-height:1.5}
+#v-home .hm-q small{font-size:12.5px;font-weight:400;line-height:1.6;color:var(--muted)}
 #v-home .hm-q:active{transform:scale(.98)}
-@media(hover:hover){#v-home .hm-q:hover{border-color:var(--g);box-shadow:0 0 24px rgba(245,158,11,.22)}}
+@media(hover:hover){#v-home .hm-q:hover{border-color:var(--p2)}}
 @media(min-width:700px){#v-home .hm-quick{grid-template-columns:repeat(4,1fr)}}
 
 /* ---------- المقاييس ---------- */
-#v-home .hm-toggle{flex:none;white-space:nowrap;min-height:38px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--p2);font-size:13.5px;font-weight:600}
+#v-home .hm-toggle{flex:none;white-space:nowrap;min-height:36px;padding:4px 14px;border-radius:99px;border:1px solid var(--line-2);background:transparent;color:var(--p2);font-size:13.5px;font-weight:600}
 #v-home .hm-subj{display:grid;gap:10px}
-#v-home .hm-s{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .2s,transform .2s}
-#v-home .hm-s-img{flex:none;width:54px;height:54px;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--p) 18%,transparent);display:grid;place-items:center;color:var(--p2);font-weight:800;font-size:20px}
+#v-home .hm-s{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--text);transition:border-color .2s,transform .2s}
+#v-home .hm-s-img{flex:none;width:52px;height:52px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--p) 22%,var(--card));display:grid;place-items:center;color:var(--p2);font-weight:800;font-size:20px}
 #v-home .hm-s-img img{width:100%;height:100%;object-fit:cover;display:block}
 #v-home .hm-s-tx{flex:1;min-width:0}
-#v-home .hm-s-tx b{display:block;font-size:16px;font-weight:700;line-height:1.6}
-#v-home .hm-s-tx small{display:block;font-size:13px;font-weight:300;color:var(--muted);line-height:1.6}
-#v-home .hm-s-go{flex:none;width:20px;height:20px;color:var(--g)}
-#v-home .hm-s:active{transform:scale(.985)}
-@media(hover:hover){#v-home .hm-s:hover{border-color:var(--g);box-shadow:0 0 22px rgba(245,158,11,.2)}}
+#v-home .hm-s-tx b{display:block;font-size:15.5px;font-weight:700;line-height:1.6}
+#v-home .hm-s-tx small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.6}
+#v-home .hm-s-go{flex:none;width:18px;height:18px;color:var(--muted)}
+#v-home .hm-s:active{transform:scale(.99)}
+@media(hover:hover){#v-home .hm-s:hover{border-color:var(--p2)}}
 @media(min-width:700px){#v-home .hm-subj{grid-template-columns:1fr 1fr}}
-#v-home .hm-bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--p) 16%,transparent);overflow:hidden;margin-top:6px}
-#v-home .hm-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--p),var(--g));transition:width .6s}
+
+/* ---------- هل تعلم؟ ---------- */
+#v-home .hm-fact{padding:18px;border-radius:var(--r-lg);border:1px solid var(--line);border-inline-start:3px solid var(--p2);background:var(--card);box-shadow:var(--sh-1)}
+#v-home .hm-fact-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#v-home .hm-chip{font-size:12.5px;font-weight:600;color:var(--p2);border:1px solid color-mix(in srgb,var(--p2) 40%,transparent);border-radius:99px;padding:1px 12px;background:color-mix(in srgb,var(--p) 16%,transparent)}
+#v-home .hm-fact-t{font-size:clamp(15.5px,4vw,17.5px);font-weight:400;line-height:2;margin:10px 0 14px;max-width:34em;color:var(--text);transition:opacity .18s}
+#v-home .hm-fact-t.out{opacity:0}
+#v-home .hm-fact-foot{display:flex;justify-content:flex-start}
+#v-home .hm-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--p2);font-size:14.5px;font-weight:600;transition:border-color .2s,background .2s,transform .2s}
+#v-home .hm-btn svg{width:18px;height:18px;transition:transform .5s}
+#v-home .hm-btn.spin svg{transform:rotate(360deg)}
+#v-home .hm-btn:active{transform:scale(.97)}
+@media(hover:hover){#v-home .hm-btn:hover{border-color:var(--p2);background:color-mix(in srgb,var(--p) 14%,transparent)}}
 
 /* ---------- مصطلح جامعي اليوم ---------- */
-#v-home .hm-term{padding:18px 18px 16px;border-radius:var(--r);border:1px solid var(--line);border-inline-start:4px solid var(--g);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#v-home .hm-term{padding:18px;border-radius:var(--r-lg);border:1px solid var(--line);border-inline-start:3px solid var(--p2);background:var(--card);box-shadow:var(--sh-1)}
 #v-home .hm-term-w{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
-#v-home .hm-term-w b{font-size:clamp(22px,6vw,28px);font-weight:800;line-height:1.5}
-#v-home .hm-term-w span{direction:ltr;unicode-bidi:isolate;color:var(--p2);font-weight:300;font-size:14.5px}
-#v-home .hm-term p{color:var(--muted);font-weight:300;line-height:2;max-width:36em}
+#v-home .hm-term-w b{font-size:clamp(21px,5.6vw,26px);font-weight:800;line-height:1.5;color:var(--text)}
+#v-home .hm-term-w span{direction:ltr;unicode-bidi:isolate;color:var(--p2);font-weight:400;font-size:14.5px}
+#v-home .hm-term p{color:var(--muted);font-weight:400;line-height:2;max-width:36em;margin:0}
 
-/* ---------- الإنجازات ---------- */
+/* ---------- الإنجازات (عناصر احتياطية في الإصدارات السابقة) ---------- */
 #v-home .hm-ach{display:grid;gap:10px}
-#v-home .hm-a{display:block;width:100%;text-align:start;padding:12px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s,transform .2s}
+#v-home .hm-a{display:block;width:100%;text-align:start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);transition:border-color .2s}
 #v-home .hm-a-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 #v-home .hm-a-top b{font-size:15.5px;font-weight:600;line-height:1.7}
-#v-home .hm-a-top em{font-style:normal;font-weight:800;font-size:18px;color:var(--g);white-space:nowrap}
-#v-home .hm-a-top em small{font-weight:300;font-size:13px;color:var(--muted)}
-#v-home .hm-a small.hm-note{display:block;margin-top:4px;font-size:12.5px;font-weight:300;color:var(--muted);line-height:1.6}
-#v-home .hm-a:active{transform:scale(.99)}
-@media(hover:hover){#v-home .hm-a:hover{border-color:var(--g)}}
-#v-home .hm-empty{padding:18px;text-align:center;color:var(--muted);font-weight:300;border:1px dashed var(--line);border-radius:var(--r);line-height:1.9}
-#v-home .hm-hint{text-align:center;color:var(--muted);font-weight:300;font-size:13.5px;margin-top:2px}
+#v-home .hm-a-top em{font-style:normal;font-weight:800;font-size:18px;color:var(--p2);white-space:nowrap}
+#v-home .hm-a-top em small{font-weight:400;font-size:13px;color:var(--muted)}
+#v-home .hm-a small.hm-note{display:block;margin-top:4px;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.6}
+@media(hover:hover){#v-home .hm-a:hover{border-color:var(--p2)}}
+#v-home .hm-empty{padding:18px;text-align:center;color:var(--muted);font-weight:400;border:1px dashed var(--line-2);border-radius:12px;line-height:1.9}
+#v-home .hm-hint{text-align:center;color:var(--muted);font-weight:400;font-size:13.5px;margin-top:2px}
 
-@media(prefers-reduced-motion:reduce){
-  #v-home .hm-ecg.go path{animation:none}
-  #v-home .hm-fact-t,#v-home .hm-btn svg,#v-home .hm-bar i,#v-home .hm-q,#v-home .hm-s,#v-home .hm-a{transition:none}
+@media(min-width:700px){
+  #v-home .hm-ringrow{grid-template-columns:240px minmax(0,1fr)}
 }
+@media(max-width:360px){
+  #v-home .hm-ringrow{grid-template-columns:1fr}
+  #v-home .hm-ring{aspect-ratio:auto;min-height:200px}
+}
+@media(prefers-reduced-motion:reduce){
+  #v-home .hm-fact-t,#v-home .hm-btn svg,#v-home .hm-bar i,#v-home .hm-ring-fg,#v-home .hm-q,#v-home .hm-s,#v-home .hm-a,#v-home .hm-task{transition:none}
+}
+#v-home button.hm-empty{width:100%;background:transparent;color:var(--muted);font:inherit;font-size:14.5px}
+@media(hover:hover){#v-home button.hm-empty:hover{border-color:var(--p2);color:var(--text)}}
