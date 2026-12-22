@@ -219,13 +219,6 @@
     h += '<section class="hm-quote"><span class="hm-quote-ic" aria-hidden="true">' + ic('<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>') + '</span><p id="hmQuote"></p></section>';
     /* 6) مهام اليوم */
     h += '<section class="hm-card hm-todo" aria-labelledby="hmTdT"><h2 class="hm-h" id="hmTdT">' + ic(P.list) + 'مهام اليوم</h2><div id="hmTodos" class="hm-tasks"></div></section>';
-    /* 7) إحصاءات سريعة */
-    h += '<section class="hm-card" aria-labelledby="hmStT"><h2 class="hm-h" id="hmStT">' + ic('<path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-9"/>') + 'إحصائياتك السريعة</h2><div class="hm-stats">' +
-      '<div class="hm-stat">' + ic(P.timer) + '<b id="hmS1">0</b><span>وقت الدراسة</span></div>' +
-      '<div class="hm-stat hm-ok">' + ic('<path d="M20 6 9 17l-5-5"/>') + '<b id="hmS2">0</b><span>مهام منجزة</span></div>' +
-      '<div class="hm-stat hm-gold">' + ic(P.trophy) + '<b id="hmS3">0%</b><span>معدل التقدم</span></div>' +
-      '<div class="hm-stat hm-fire">' + ic('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>') + '<b id="hmS4">0</b><span>أيام متتالية</span></div>' +
-      '</div></section>';
     /* 8) أدوات سريعة */
     h += '<section class="hm-card" aria-labelledby="hmQT"><h2 class="hm-h" id="hmQT">' + ic(P.bolt) + 'أدوات سريعة</h2><div class="hm-quick">';
     QUICK.forEach(function (q) {

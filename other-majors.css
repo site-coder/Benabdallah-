@@ -799,3 +799,5 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+label.om-drop:not([hidden]){display:block;width:100%;box-sizing:border-box}

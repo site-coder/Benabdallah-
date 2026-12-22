@@ -103,3 +103,5 @@
 #v-home .hm-cta{font:inherit;font-weight:700;border:0;border-radius:14px;padding:13px 26px;background:#fff;color:#4C1D95;cursor:pointer}
 #v-home .hm-cta:focus-visible{outline:3px solid #F5D0FE;outline-offset:2px}
 #v-home .hm-card{border-radius:20px}
+#v-home .hm>*{min-width:0;max-width:100%}
+#v-home .hm-quick{grid-template-columns:repeat(2,minmax(0,1fr))!important}
