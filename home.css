@@ -91,3 +91,15 @@
   #v-home .hm-ecg.go path{animation:none}
   #v-home .hm-fact-t,#v-home .hm-btn svg,#v-home .hm-bar i,#v-home .hm-q,#v-home .hm-s,#v-home .hm-a{transition:none}
 }
+
+/* رئيسية احترافية */
+#v-home .hm-ringrow,#v-home [aria-labelledby="hmST"],#v-home .hm-stat.hm-gold{display:none!important}
+#v-home .hm{display:flex;flex-direction:column;gap:16px}
+#v-home .hm>*{margin:0}
+#v-home .hm-hero{padding:28px 22px;border-radius:24px;text-align:start;color:#fff;background:linear-gradient(150deg,#3B0F7A,#6D28D9 65%,#8B5CF6);box-shadow:0 18px 36px -20px rgba(91,33,182,.8)}
+#v-home .hm-hero h1,#v-home .hm-hero p,#v-home .hm-hero span{color:#fff;background:none;-webkit-text-fill-color:#fff}
+#v-home .hm-hero h1{font-size:1.7rem;line-height:1.4;margin:0 0 4px}
+#v-home .hm-lead{margin:12px 0 18px;line-height:1.8;opacity:.9}
+#v-home .hm-cta{font:inherit;font-weight:700;border:0;border-radius:14px;padding:13px 26px;background:#fff;color:#4C1D95;cursor:pointer}
+#v-home .hm-cta:focus-visible{outline:3px solid #F5D0FE;outline-offset:2px}
+#v-home .hm-card{border-radius:20px}

@@ -198,7 +198,9 @@
     /* 1) الترحيب */
     h += '<section class="hm-hero" aria-labelledby="hmT">' +
       '<h1 id="hmT">مرحباً بك مجدداً</h1>' +
-      '<p class="hm-sub"><span class="hm-wave" aria-hidden="true">👋</span><span id="hmSub">نتمنى لك يوماً دراسياً موفقاً</span></p>' +
+      '<p class="hm-sub"><span id="hmSub">نتمنى لك يوماً دراسياً موفقاً</span></p>' +
+      '<p class="hm-lead">ارفع محاضرتك وحوّلها إلى ملخصات وأسئلة وخرائط ذهنية.</p>' +
+      '<button type="button" class="hm-cta" data-lec="1">ابدأ المراجعة</button>' +
       '</section>';
     /* 2) التاريخ */
     h += '<div class="hm-date">' + ic(P.cal) + '<span>اليوم : <b id="hmDate"></b></span></div>';
@@ -214,7 +216,7 @@
       '<div class="hm-side"><div class="hm-mini hm-card">' + ic(P.book) + '<b id="hmSubjN">0</b><span>المقاييس</span></div>' +
       '<div class="hm-mini hm-card">' + ic(P.timer) + '<b id="hmHours">0m</b><span>ساعات الدراسة</span></div></div></section>';
     /* 5) اقتباس */
-    h += '<section class="hm-quote"><span class="hm-quote-ic" aria-hidden="true">🎓</span><p id="hmQuote"></p></section>';
+    h += '<section class="hm-quote"><span class="hm-quote-ic" aria-hidden="true">' + ic('<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>') + '</span><p id="hmQuote"></p></section>';
     /* 6) مهام اليوم */
     h += '<section class="hm-card hm-todo" aria-labelledby="hmTdT"><h2 class="hm-h" id="hmTdT">' + ic(P.list) + 'مهام اليوم</h2><div id="hmTodos" class="hm-tasks"></div></section>';
     /* 7) إحصاءات سريعة */
@@ -265,7 +267,7 @@
     if ((el = $('#hmDate'))) el.textContent = dateLabel();
     if ((el = $('#hmGoalN'))) el.textContent = Math.min(pm.today, GOAL) + ' / ' + GOAL + ' جلسات تركيز';
     if ((el = $('#hmGoalBar'))) el.style.width = Math.min(100, Math.round(pm.today / GOAL * 100)) + '%';
-    if ((el = $('#hmGoalM'))) el.textContent = pm.today >= GOAL ? '🎉 أحسنت! حققت هدف اليوم' : '💪 واصل لتحقيق هدفك اليوم';
+    if ((el = $('#hmGoalM'))) el.textContent = pm.today >= GOAL ? 'أحسنت! حققت هدف اليوم' : 'واصل لتحقيق هدفك اليوم';
     if ((el = $('#hmRingFg'))) el.style.strokeDashoffset = 100 - p;
     if ((el = $('#hmRingP'))) el.innerHTML = p + '<small>%</small>';
     if ((el = $('#hmSubjN'))) el.textContent = subjects().length;
@@ -279,7 +281,7 @@
       var a = openTodos();
       el.innerHTML = a.length ? a.map(function (t) {
         return '<button type="button" class="hm-task" data-tool="todo"><span class="hm-chk" aria-hidden="true"></span><span>' + esc(t.title) + '</span></button>';
-      }).join('') : '<button type="button" class="hm-empty" data-tool="todo">' + (td.total ? 'أنجزت كل مهامك 🎉' : 'أضف أول مهمة لك') + '</button>';
+      }).join('') : '<button type="button" class="hm-empty" data-tool="todo">' + (td.total ? 'أنجزت كل مهامك' : 'أضف أول مهمة لك') + '</button>';
     }
   }
 
